@@ -19,11 +19,11 @@ body {
 
 .decor {
   position: absolute;
-  left: -120px; /* dépasse à gauche */
-  top: 50%;
-  transform: translateY(-50%);
+  /* Devant le cadre, en bas à gauche : il ne mord que sur la marge intérieure */
+  right: calc(95% - 40px);
+  bottom: -40px;
   width: 250px;
-  z-index: 0; /* Derrière le cadre du formulaire */
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -171,6 +171,18 @@ textarea:focus {
 }
 
 @media (max-width: 768px) {
+  /* Pas de place sur le côté : il mord sur le bas du cadre */
+  .decor {
+    right: auto;
+    left: -15px;
+    bottom: -160px;
+    width: 120px;
+  }
+
+  .box {
+    margin-bottom: 180px;
+  }
+
   .main-container {
     width: 100%;
     padding: 25px 20px;
