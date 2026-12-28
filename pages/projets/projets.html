@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mes projets | Adèle Privat</title>
+    <link rel="stylesheet" href="/styles/variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="./projets.css" />
+  </head>
+  <body>
+    <!-- En-tête : components/entete, inséré par js/main.js -->
+    <header id="header-placeholder"></header>
+
+    <section class="project-section">
+      <div class="hero-section">
+        <h1 class="project-title">Mes projets<span class="dot">.</span></h1>
+        <p class="project-subtitle">
+          Du matériel, du code, et souvent une panne d'alimentation entre les
+          deux.
+        </p>
+      </div>
+
+      <div class="liste-projets">
+        <a class="carte-projet" href="./karaok.html">
+          <img
+            src="/assets/images/projets/karaok-robot.webp"
+            alt="Le robot à six pattes Karaok"
+          />
+          <div class="carte-projet-texte">
+            <span class="badge">Terminé, décembre 2026</span>
+            <h2>Karaok</h2>
+            <p>
+              Un robot à six pattes qui danse sur la chanson choisie dans un
+              site de karaoké.
+            </p>
+          </div>
+        </a>
+
+        <a class="carte-projet" href="./gamelle.html">
+          <img
+            src="/assets/images/projets/gamelle-interface.webp"
+            alt="Page de contrôle de la gamelle"
+            style="object-position: top"
+          />
+          <div class="carte-projet-texte">
+            <span class="badge">Terminé</span>
+            <h2>Gamelle automatique</h2>
+            <p>
+              Un distributeur de croquettes et d'eau qui détecte l'animal à sa
+              puce.
+            </p>
+          </div>
+        </a>
+
+        <a class="carte-projet" href="./drone.html">
+          <img
+            src="/assets/images/projets/drone-stationnaire.webp"
+            alt="Modèle 3D du drone en vol stationnaire"
+          />
+          <div class="carte-projet-texte">
+            <span class="badge">En conception</span>
+            <h2>Drone Rafale VTOL</h2>
+            <p>
+              Un drone de 80 cm à imprimer en 3D, qui décolle à la verticale
+              puis vole comme un avion.
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pied de page : components/pied-de-page, inséré par js/main.js -->
+    <footer id="footer-placeholder"></footer>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

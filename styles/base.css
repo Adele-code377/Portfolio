@@ -1,0 +1,22 @@
+/* Base commune à toutes les pages. Chaque page complète avec son propre CSS. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+  /* Police native du système d'exploitation */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* Rendu plus lisse sur Mac et iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-noir);
+  color: var(--color-gris_claire);
+  overflow-x: hidden;
+}
