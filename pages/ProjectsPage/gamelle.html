@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gamelle automatique | Adèle Privat</title>
+    <link rel="stylesheet" href="./Project.css" />
+    <link rel="stylesheet" href="/styles/variables.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header-placeholder"></header>
+    <section class="project-section">
+      <div class="hero-section">
+        <div class="badge">Terminé</div>
+        <h1 class="project-title">Gamelle automatique<span class="dot">.</span></h1>
+        <p class="project-subtitle">Un distributeur de croquettes et d'eau qui reconnaît l'animal à sa puce et respecte ses heures de repas.</p>
+      </div>
+
+      <div class="main-image-container image-entiere">
+        <img src="/assets/images/projets/gamelle-interface.webp" alt="Page de contrôle : état, repas du jour, réglages et calibration" class="project-img" />
+      </div>
+
+      <div class="project-details">
+        <div class="detail-item">
+          <h3>Cadre</h3>
+          <p>Projet de système embarqué à l'ESIEE-IT, équipe de quatre</p>
+        </div>
+        <div class="detail-item">
+          <h3>Mon rôle</h3>
+          <p>Logique de contrôle des moteurs et des capteurs</p>
+        </div>
+        <div class="detail-item">
+          <h3>Technologies</h3>
+          <p>Arduino UNO R4 WiFi, C++, RFID, Bluetooth, HTML/JS</p>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="content-block">
+          <h2>Le défi</h2>
+          <p>Nourrir le bon animal, avec la bonne quantité, sans le resservir trop tôt. Il faut aussi que tout reste réglable depuis un téléphone ou un ordinateur.</p>
+        </div>
+        <div class="content-block accent-box">
+          <h2>La solution</h2>
+          <p>Un lecteur RFID identifie l'animal, une trappe s'ouvre et une vis sans fin verse la portion. Une pompe remplit le bol d'eau quand un capteur détecte une présence.</p>
+        </div>
+        <div class="content-block">
+          <h2>Sous le capot</h2>
+          <p>Rien ne bloque le programme : la trappe, la vis, la pompe et les repas avancent chacun à leur rythme. Le compteur de repas repart à zéro à minuit.</p>
+        </div>
+        <div class="content-block accent-box">
+          <h2>Ce que j'en retiens</h2>
+          <p>Prévoir les coupures. Si la connexion se perd pendant le réglage d'une portion, la gamelle annule au bout d'une minute et garde l'ancien réglage.</p>
+        </div>
+      </div>
+
+      <p class="note-image">La page de contrôle ci-dessus affiche des valeurs d'exemple.</p>
+
+      <a class="projet-suivant" href="./drone.html">Projet suivant : Drone Rafale VTOL →</a>
+    </section>
+    <footer id="footer-placeholder"></footer>
+
+    <script src="/js/script.js"></script>
+    <script src="./Projet.js"></script>
+  </body>
+</html>

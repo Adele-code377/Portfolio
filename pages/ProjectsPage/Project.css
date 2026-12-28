@@ -19,7 +19,7 @@ body {
 }
 
 .badge {
-  color: var(--accent-green);
+  color: #8fae7f;
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 0.8rem;
@@ -82,25 +82,10 @@ body {
 
 .detail-item h3 {
   font-size: 0.9rem;
-  color: var(--accent-green);
+  color: #8fae7f;
   margin-bottom: 5px;
 }
 
-.wrapper {
-  width: 100vw; /* Prend 100% de la largeur de la fenêtre */
-  position: relative;
-  left: 50%; /* Se déplace au centre */
-  right: 50%;
-  margin-left: -50vw; /* Recule de la moitié de l'écran pour coller à gauche */
-  margin-right: -50vw;
-  overflow: hidden; /* Évite le scroll horizontal parasite */
-}
-
-/* Optionnel : Ajuster le padding interne si vous voulez que les cartes 
-   ne touchent pas immédiatement le bord au chargement */
-.scroll-content {
-  padding: 0 50px;
-}
 /* Blocs de contenu */
 .project-content {
   display: grid;
@@ -115,105 +100,123 @@ body {
   border-radius: 0 8px 8px 0;
 }
 
-.project-quote {
-  margin-top: 100px;
-  text-align: center;
-  font-style: italic;
-  font-size: 1.5rem;
-  color: var(--soft-beige);
-}
-
 @media (max-width: 768px) {
   .project-content {
     grid-template-columns: 1fr;
   }
 }
 
-/* CONTAINER & WRAPPER */
-
-.scroll-container {
-  display: flex;
-  width: max-content;
+/* Images affichées sans être coupées */
+.fond-clair {
+  background-color: #ffffff;
 }
 
-.scroll-content {
-  display: flex;
-  gap: 40px; /* Espacement réajusté pour plus d'aération */
-  padding: 0 20px;
-  animation: scroll 25s linear infinite;
+.image-entiere {
+  max-width: 440px;
+  max-height: none;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.scroll-content:hover {
-  animation-play-state: paused;
+.note-image {
+  margin-top: 40px;
+  color: var(--beige);
+  opacity: 0.8;
 }
 
-/* CARTES PROJET */
-.projet {
-  background-color: #1a1a1a86;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 15px;
-  padding: 20px;
-  text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  width: 280px; /* Largeur fixe pour la consistance */
-  backdrop-filter: blur(5px);
+/* Liste des projets */
+.liste-projets {
+  display: grid;
+  gap: 40px;
 }
 
-.projet:hover {
-  transform: translateY(-15px) scale(1.02);
-  border-color: var(--neon-green);
-  box-shadow: 0 0 25px rgba(57, 255, 20, 0.2);
+.carte-projet {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  background-color: var(--dark-gray);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
 }
 
-.scroll-content video,
-.scroll-content img {
+.carte-projet:nth-child(even) img {
+  order: 1;
+}
+
+.carte-projet img {
   width: 100%;
-  height: 200px;
-  border-radius: 8px;
+  height: 320px;
   object-fit: cover;
-  border-bottom: 2px solid var(--neon-purple);
-  margin-bottom: 15px;
+  display: block;
 }
 
-.projet h3 {
-  font-size: 1.4rem;
-  margin: 15px 0 10px 0;
-  color: var(--neon-green);
-  text-transform: uppercase;
+.carte-projet-texte {
+  padding: 30px 40px;
 }
 
-.projet p {
+.carte-projet h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+
+.carte-projet:hover h2,
+.carte-projet:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Photos et vidéo d'une fiche */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.galerie img,
+.video-projet video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.video-projet {
+  margin-top: 80px;
+}
+
+figcaption {
+  margin-top: 10px;
   font-size: 0.9rem;
-  color: var(--futur-light-gray);
-  margin-bottom: 20px;
-  line-height: 1.4;
+  color: var(--beige);
 }
 
-/* BOUTON AJOUTER AU PANIER */
-.btn-ajouter-panier {
-  background: transparent;
-  color: var(--neon-green);
-  border: 1px solid var(--neon-green);
-  padding: 10px 20px;
-  border-radius: 4px;
-  cursor: pointer;
-  text-transform: uppercase;
-  font-weight: bold;
-  transition: all 0.3s;
-  position: relative;
+.projet-suivant {
+  display: inline-block;
+  margin-top: 80px;
+  padding: 10px 0;
+  color: var(--beige);
+  font-size: 1.2rem;
 }
 
-.btn-ajouter-panier:hover {
-  background: var(--neon-green);
-  color: black;
-  box-shadow: 0 0 15px var(--neon-green);
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
+@media (max-width: 768px) {
+  .carte-projet {
+    grid-template-columns: 1fr;
   }
-  100% {
-    transform: translateX(-50%);
+
+  .carte-projet:nth-child(even) img {
+    order: 0;
+  }
+
+  .carte-projet img {
+    height: 230px;
+  }
+
+  .carte-projet-texte {
+    padding: 24px;
   }
 }

@@ -51,24 +51,3 @@ function createLeaf() {
 // 7. LANCEMENT
 // On crée une nouvelle feuille toutes les 400 millisecondes
 setInterval(createLeaf, 400);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const fills = entry.target.querySelectorAll(".fill");
-        fills.forEach((fill) => {
-          const width = fill.style.width;
-          fill.style.width = "0"; // On reset
-          setTimeout(() => {
-            fill.style.width = width; // On anime vers la valeur cible
-            fill.style.transition = "width 1.5s ease-in-out";
-          }, 100);
-        });
-      }
-    });
-  },
-  { threshold: 0.2 },
-);
-
-observer.observe(document.querySelector(".technical-details-section"));

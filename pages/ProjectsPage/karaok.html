@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karaok | Adèle Privat</title>
+    <link rel="stylesheet" href="./Project.css" />
+    <link rel="stylesheet" href="/styles/variables.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header-placeholder"></header>
+    <section class="project-section">
+      <div class="hero-section">
+        <div class="badge">Terminé, décembre 2026</div>
+        <h1 class="project-title">Karaok<span class="dot">.</span></h1>
+        <p class="project-subtitle">Un robot à six pattes qui danse pendant qu'on chante, imaginé pour animer des après-midi en EHPAD ou à l'hôpital.</p>
+      </div>
+
+      <div class="main-image-container">
+        <img src="/assets/images/projets/karaok-robot.webp" alt="Le robot vu de dessus, avec ses six pattes, sa batterie et ses câbles" class="project-img" />
+      </div>
+
+      <div class="project-details">
+        <div class="detail-item">
+          <h3>Cadre</h3>
+          <p>Projet transverse, équipe de quatre</p>
+        </div>
+        <div class="detail-item">
+          <h3>Mon rôle</h3>
+          <p>Le robot : impression 3D, électronique, programme et interface de pilotage</p>
+        </div>
+        <div class="detail-item">
+          <h3>Technologies</h3>
+          <p>Arduino Mega, C++, Python, HTML/CSS/JS</p>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <div class="content-block">
+          <h2>Le défi</h2>
+          <p>Partir d'un ancien robot hexapode en kit et en faire un animateur de karaoké simple à utiliser. La petite carte d'origine manquait de mémoire et de broches pour 13 servomoteurs, le Wi-Fi, les capteurs et les danses.</p>
+        </div>
+        <div class="content-block accent-box">
+          <h2>Ce que j'ai fait</h2>
+          <p>J'ai porté le robot sur une Arduino Mega, refait son alimentation et ajouté des pièces imprimées en 3D. Il a maintenant six danses, une par genre musical, une télécommande prioritaire et une page de pilotage avec radar.</p>
+        </div>
+        <div class="content-block">
+          <h2>Ce qui a coincé</h2>
+          <p>L'alimentation, plus que le code. Quand les 13 servomoteurs démarraient ensemble, le module Wi-Fi tombait. Ils s'activent maintenant un par un, avec leur propre alimentation de 5 A.</p>
+        </div>
+        <div class="content-block accent-box">
+          <h2>Le résultat</h2>
+          <p>On lance une chanson, le robot danse sur son genre et s'arrête à la pause. Le reste de l'équipe a créé le site de karaoké, sa base de données et sa sécurité. Il reste à l'essayer dans un vrai EHPAD.</p>
+        </div>
+      </div>
+
+      <figure class="video-projet">
+        <video
+          src="/assets/images/projets/karaok-danse.mp4"
+          poster="/assets/images/projets/karaok-robot.webp"
+          controls
+          muted
+          playsinline
+          preload="none"
+        ></video>
+        <figcaption>Karaok en train de danser (sans le son)</figcaption>
+      </figure>
+
+      <div class="galerie">
+        <figure>
+          <img src="/assets/images/projets/karaok-telecommande.webp" alt="Une main tient la télécommande devant le robot éclairé en violet" loading="lazy" />
+          <figcaption>Lumière violette : la télécommande a la main</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/projets/karaok-site.webp" alt="Un ordinateur affiche le site de karaoké à côté du robot" loading="lazy" />
+          <figcaption>Le site de karaoké et le robot</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/projets/karaok-pilotage.webp" alt="Page de pilotage avec boutons de déplacement et radar" loading="lazy" />
+          <figcaption>La page de pilotage et son radar, ici avec le robot simulé</figcaption>
+        </figure>
+      </div>
+
+      <a class="projet-suivant" href="./gamelle.html">Projet suivant : Gamelle automatique →</a>
+    </section>
+    <footer id="footer-placeholder"></footer>
+
+    <script src="/js/script.js"></script>
+    <script src="./Projet.js"></script>
+  </body>
+</html>

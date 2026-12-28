@@ -68,7 +68,7 @@ body {
 
 /* Style spécifique pour les titres et descriptions dans les cartes */
 .card-title {
-  color: var(--accent-green);
+  color: #8fae7f;
   font-size: 1.5rem;
   margin-bottom: 15px;
   border-bottom: 1px solid var(--brown);
@@ -88,7 +88,7 @@ body {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--brown);
+  color: #c9976b;
   margin-bottom: 15px;
 }
 
@@ -107,6 +107,7 @@ body {
   padding: 8px 16px;
   font-size: 0.85rem;
   cursor: pointer;
+  text-decoration: none;
   border-radius: 4px;
   transition: all 0.3s ease;
 }
@@ -199,50 +200,6 @@ body {
   letter-spacing: 2px;
 }
 
-/* Grille des barres de compétences */
-.skills-bars-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.skill-bar-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 0.9rem;
-  color: var(--beige);
-  letter-spacing: 1px;
-}
-
-/* La ligne de progression */
-.progress-line {
-  width: 100%;
-  height: 4px;
-  background: rgba(
-    217,
-    208,
-    193,
-    0.1
-  ); /* Fond de la barre (beige très sombre) */
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--brown), var(--accent-green));
-  border-radius: 2px;
-  position: relative;
-}
-
 /* Séparateur en dégradé */
 .separator-gradient {
   border: 0;
@@ -294,25 +251,14 @@ body {
   letter-spacing: 1px;
 }
 
-.tech-percent {
-  font-size: 0.8rem;
-  color: var(--brown);
-  margin-top: 10px;
-  font-weight: bold;
+.tech-preuve {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--beige);
 }
 
-/* On réajuste la barre pour qu'elle soit bien centrée dans la carte */
-.progress-line {
-  width: 100%;
-  height: 4px;
-  background: rgba(217, 208, 193, 0.1);
-  border-radius: 10px;
-}
-
-.fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--brown), var(--accent-green));
-  border-radius: 10px;
+.tech-category {
+  scroll-margin-top: 100px;
 }
 
 .soft-skills-section {
@@ -343,12 +289,6 @@ body {
 .methodology-section {
   position: relative;
   padding: 100px 10%;
-  background-image:
-    linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)),
-    url("ton-image-methode.jpg");
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center;
 }
 
 /* On réutilise les dégradés haut/bas du CSS précédent (::before/::after) */
