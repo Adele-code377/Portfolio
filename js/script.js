@@ -22,11 +22,32 @@ async function loadHeader() {
 
     setActiveLink();
     attachSmoothScroll();
+    initMenu();
     // On lance le ScrollSpy une fois que le header est injecté
     initScrollSpy();
   } catch (error) {
     console.error("Erreur Header:", error);
   }
+}
+
+// Menu déroulant (petits écrans)
+function initMenu() {
+  const bouton = document.querySelector(".menu-bouton");
+  const ouvrir = (ouvert) => bouton.setAttribute("aria-expanded", ouvert);
+  const estOuvert = () => bouton.getAttribute("aria-expanded") === "true";
+
+  bouton.addEventListener("click", () => ouvrir(!estOuvert()));
+
+  document.querySelectorAll(".menu a").forEach((lien) => {
+    lien.addEventListener("click", () => ouvrir(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && estOuvert()) {
+      ouvrir(false);
+      bouton.focus();
+    }
+  });
 }
 
 // --- 2. LOGIQUE DU LIEN ACTIF ---

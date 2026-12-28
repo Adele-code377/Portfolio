@@ -332,7 +332,8 @@
   .footer-logo,
   .social-icons-new,
   .contact-info p,
-  .footer_link {
+  .footer_link,
+  .footer_parcours {
     justify-content: center;
     margin-left: auto;
     margin-right: auto;

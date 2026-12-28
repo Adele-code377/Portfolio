@@ -9,7 +9,7 @@ body {
 /* Section Compétences */
 .skills-section {
   position: relative;
-  padding: 100px 20px;
+  padding: 160px 20px 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,11 +19,13 @@ body {
 .skills-header {
   position: relative;
   text-align: center;
-  margin-bottom: 50px;
+  /* L'image dépasse du titre : on garde sa place et elle passe derrière le contenu */
+  margin-bottom: 140px;
+  z-index: -1;
 }
 
 .skills-title {
-  font-size: 3rem;
+  font-size: clamp(1.6rem, 7vw, 3rem);
   text-transform: uppercase;
   letter-spacing: 5px;
   position: relative;
@@ -36,8 +38,8 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 300px; /* À ajuster selon ton image */
-  opacity: 0.6;
+  width: 220px; /* À ajuster selon ton image */
+  opacity: 0.4;
   z-index: 1;
   pointer-events: none;
 }

@@ -164,9 +164,13 @@ body.light-mode .bouton-theme {
   padding-top: 100px;
 }
 
+.about-image-wrapper {
+  flex: 0 1 800px;
+}
+
 /* --- L'image avec l'effet de cadre spécial --- */
 .about-image {
-  width: 800px;
+  width: 100%;
   height: 600px;
   object-fit: cover;
   border-radius: 0 40px 40px 0; /* Arrondis extérieurs */
@@ -175,6 +179,7 @@ body.light-mode .bouton-theme {
 /* --- Contenu texte --- */
 .about-content {
   flex: 1;
+  padding-right: 50px;
 }
 
 .about-content h2 {
@@ -194,7 +199,7 @@ body.light-mode .bouton-theme {
 
 /* --- L'image avec l'effet de cadre spécial --- */
 .about-image-bas {
-  width: 800px;
+  width: 100%;
   height: 600px;
   object-fit: cover;
   border-radius: 40px 0 0 40px; /* Arrondis extérieurs */
@@ -203,6 +208,7 @@ body.light-mode .bouton-theme {
 /* --- Contenu texte --- */
 .about-content-bas {
   flex: 1;
+  padding-left: 50px;
   text-align: right;
 }
 
@@ -261,7 +267,7 @@ body.light-mode .bouton-theme {
 .card {
   position: absolute;
   bottom: var(--line-pos);
-  width: 550px;
+  width: min(var(--card-width), 100% - 40px);
   background: #000000;
   border-radius: 20px 20px 0 0;
   transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -420,6 +426,11 @@ body.light-mode .bouton-theme {
   z-index: 2; /* Devant les cartes pour un effet de contact parfait */
   pointer-events: none;
 }
+/* Le titre reste visible sous le header fixe */
+#parcours {
+  scroll-margin-top: 110px;
+}
+
 /* 1. Titre Sobre - Style Minimaliste */
 .cyber-title {
   color: #ffffff;
@@ -543,14 +554,6 @@ body.light-mode .bouton-theme {
 
 /* Responsive */
 @media (max-width: 768px) {
-  header {
-    padding: 15px 20px;
-  }
-
-  nav ul {
-    gap: 20px;
-  }
-
   .hero h1 {
     font-size: 42px;
   }
@@ -559,18 +562,54 @@ body.light-mode .bouton-theme {
     font-size: 18px;
   }
 
+  .cyber-title {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  /* Parcours : la ligne passe à gauche, les étapes prennent toute la largeur */
+  .timeline-line,
+  .node-dot {
+    left: 25px;
+  }
+
+  .node {
+    margin-bottom: 40px;
+    padding: 0 20px 0 50px;
+  }
+
+  .node-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
   .about-container {
-    grid-template-columns: 1fr;
-    text-align: center;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    padding-top: 60px;
   }
 
-  .about-image {
-    margin: 0 auto;
-    width: 300px;
-    height: 300px;
+  .about-image-wrapper {
+    flex: none;
   }
 
-  .about-image::before {
-    font-size: 120px;
+  .about-image,
+  .about-image-bas {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-content,
+  .about-content-bas {
+    padding: 0 20px;
+    text-align: left;
+  }
+
+  .about-content h2,
+  .about-content-bas h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
   }
 }
