@@ -141,6 +141,12 @@ textarea:focus {
   transform: translateY(-2px);
 }
 
+.note-envoi {
+  margin-top: 12px;
+  color: var(--beige);
+  font-size: 0.85rem;
+}
+
 /* --- Coordonnées --- */
 .info-card {
   background: rgba(45, 90, 39, 0.1);
@@ -157,6 +163,8 @@ textarea:focus {
 
 .social-links li {
   margin: 10px 0;
+  color: var(--beige);
+  overflow-wrap: anywhere;
 }
 
 .social-links a {

@@ -31,24 +31,32 @@
         <div class="content-wrapper">
           <section class="form-section">
             <h2>Envoyez-moi un message</h2>
-            <!-- Le formulaire n'envoie encore rien : il lui faut un service d'envoi -->
-            <form>
+            <!-- js/modules/formulaire.js ouvre la messagerie du visiteur, message prêt à envoyer -->
+            <form id="formulaire-contact" data-email="privatadele1@gmail.com">
               <div class="input-group">
-                <label>Votre Email</label>
-                <input type="email" placeholder="exemple@mail.com" />
+                <label for="objet">Objet</label>
+                <input
+                  type="text"
+                  id="objet"
+                  name="objet"
+                  placeholder="Le sujet de votre message"
+                  required
+                />
               </div>
               <div class="input-group">
-                <label>Objet</label>
-                <input type="text" placeholder="Le sujet de votre message" />
-              </div>
-              <div class="input-group">
-                <label>Message</label>
+                <label for="message">Message</label>
                 <textarea
+                  id="message"
+                  name="message"
+                  required
                   rows="5"
                   placeholder="Votre message ici..."
                 ></textarea>
               </div>
               <button type="submit" class="btn-submit">Envoyer</button>
+              <p class="note-envoi">
+                Le bouton ouvre votre messagerie avec le message déjà rempli.
+              </p>
             </form>
           </section>
 
@@ -60,7 +68,12 @@
                   <a href="https://linkedin.com/in/adele-privat">LinkedIn</a>
                 </li>
                 <li><a href="https://github.com/Adele-code377">GitHub</a></li>
-                <li><a href="mailto:votre@email.com">votre@email.com</a></li>
+                <li>
+                  <a href="mailto:privatadele1@gmail.com"
+                    >privatadele1@gmail.com</a
+                  >
+                </li>
+                <li id="discord">Discord : adele09387</li>
               </ul>
             </div>
             <p class="closing-phrase">

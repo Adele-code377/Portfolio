@@ -13,6 +13,7 @@ import { initParticules } from "./modules/particules.js";
 import { initFeuilles } from "./modules/feuilles.js";
 import { initCarrousel } from "./modules/carrousel.js";
 import { initApparitions } from "./modules/apparitions.js";
+import { initFormulaire } from "./modules/formulaire.js";
 
 // L'en-tête doit être dans la page avant d'activer son menu et ses liens.
 async function chargerEntete() {
@@ -38,3 +39,4 @@ initParticules();
 initFeuilles();
 initCarrousel();
 initApparitions();
+initFormulaire();
