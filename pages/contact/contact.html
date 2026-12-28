@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Adèle Privat</title>
+    <link rel="stylesheet" href="/styles/variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="./contact.css" />
+  </head>
+  <body>
+    <!-- Particules : créées par le JavaScript, mais leur style n'existe que sur l'accueil -->
+    <div class="particles" id="particles"></div>
+
+    <!-- En-tête : components/entete, inséré par js/main.js -->
+    <header id="header-placeholder"></header>
+
+    <div class="box">
+      <img
+        src="/assets/images/elements/rocher2-removebg-preview.png"
+        alt=""
+        class="decor"
+      />
+
+      <div class="main-container">
+        <div class="badge-alternance">En alternance chez Capgemini</div>
+
+        <h1 class="main-title">Contactez-moi</h1>
+        <div class="divider"></div>
+
+        <div class="content-wrapper">
+          <section class="form-section">
+            <h2>Envoyez-moi un message</h2>
+            <!-- js/modules/formulaire.js ouvre la messagerie du visiteur, message prêt à envoyer -->
+            <form id="formulaire-contact" data-email="privatadele1@gmail.com">
+              <div class="input-group">
+                <label for="objet">Objet</label>
+                <input
+                  type="text"
+                  id="objet"
+                  name="objet"
+                  placeholder="Le sujet de votre message"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="5"
+                  placeholder="Votre message ici..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Envoyer</button>
+              <p class="note-envoi">
+                Le bouton ouvre votre messagerie avec le message déjà rempli.
+              </p>
+            </form>
+          </section>
+
+          <aside class="info-section">
+            <div class="info-card">
+              <h2>Contactons-nous</h2>
+              <ul class="social-links">
+                <li>
+                  <a href="https://linkedin.com/in/adele-privat">LinkedIn</a>
+                </li>
+                <li><a href="https://github.com/Adele-code377">GitHub</a></li>
+                <li>
+                  <a href="mailto:privatadele1@gmail.com"
+                    >privatadele1@gmail.com</a
+                  >
+                </li>
+                <li id="discord">Discord : adele09387</li>
+              </ul>
+            </div>
+            <p class="closing-phrase">
+              J'ai hâte de pouvoir échanger avec vous !
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pied de page : components/pied-de-page, inséré par js/main.js -->
+    <footer id="footer-placeholder"></footer>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

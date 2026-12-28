@@ -1,0 +1,111 @@
+/* Page « Mes projets », et base des fiches de projet (voir fiche-projet.css) */
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  line-height: 1.6;
+}
+
+/* Les photos claires passent sous le menu : il lui faut un fond */
+header {
+  background-color: rgba(10, 10, 10, 0.88);
+}
+
+.project-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+}
+
+/* --- Titre --- */
+.hero-section {
+  margin-bottom: 80px;
+}
+
+.badge {
+  color: #8fae7f;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.project-title {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  margin: 0;
+  font-weight: 800;
+}
+
+.dot {
+  color: var(--accent-green);
+}
+
+.project-subtitle {
+  font-size: 1.2rem;
+  color: var(--soft-beige);
+  max-width: 600px;
+  opacity: 0.8;
+}
+
+/* --- Liste des projets --- */
+.liste-projets {
+  display: grid;
+  gap: 40px;
+}
+
+.carte-projet {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  background-color: var(--dark-gray);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte-projet:nth-child(even) img {
+  order: 1;
+}
+
+.carte-projet img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.carte-projet-texte {
+  padding: 30px 40px;
+}
+
+.carte-projet h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+
+.carte-projet:hover h2,
+.carte-projet:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+  .carte-projet {
+    grid-template-columns: 1fr;
+  }
+
+  .carte-projet:nth-child(even) img {
+    order: 0;
+  }
+
+  .carte-projet img {
+    height: 230px;
+  }
+
+  .carte-projet-texte {
+    padding: 24px;
+  }
+}
