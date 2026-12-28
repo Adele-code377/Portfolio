@@ -24,11 +24,11 @@
       <div class="project-details">
         <div class="detail-item">
           <h3>Cadre</h3>
-          <p>Projet transverse, équipe de quatre</p>
+          <p>Projet transverse à l'ESIEE-IT, équipe de quatre</p>
         </div>
         <div class="detail-item">
           <h3>Mon rôle</h3>
-          <p>Le robot : impression 3D, électronique, programme et interface de pilotage</p>
+          <p>Tout le robot : impression 3D, électronique, programme et pilotage, soit environ 72 heures</p>
         </div>
         <div class="detail-item">
           <h3>Technologies</h3>
@@ -36,51 +36,279 @@
         </div>
       </div>
 
-      <div class="project-content">
-        <div class="content-block">
-          <h2>Le défi</h2>
-          <p>Partir d'un ancien robot hexapode en kit et en faire un animateur de karaoké simple à utiliser. La petite carte d'origine manquait de mémoire et de broches pour 13 servomoteurs, le Wi-Fi, les capteurs et les danses.</p>
-        </div>
-        <div class="content-block accent-box">
-          <h2>Ce que j'ai fait</h2>
-          <p>J'ai porté le robot sur une Arduino Mega, refait son alimentation et ajouté des pièces imprimées en 3D. Il a maintenant six danses, une par genre musical, une télécommande prioritaire et une page de pilotage avec radar.</p>
-        </div>
-        <div class="content-block">
-          <h2>Ce qui a coincé</h2>
-          <p>L'alimentation, plus que le code. Quand les 13 servomoteurs démarraient ensemble, le module Wi-Fi tombait. Ils s'activent maintenant un par un, avec leur propre alimentation de 5 A.</p>
-        </div>
-        <div class="content-block accent-box">
-          <h2>Le résultat</h2>
-          <p>On lance une chanson, le robot danse sur son genre et s'arrête à la pause. Le reste de l'équipe a créé le site de karaoké, sa base de données et sa sécurité. Il reste à l'essayer dans un vrai EHPAD.</p>
-        </div>
+      <div class="sommaire" role="navigation" aria-label="Dans cette page">
+        <ul>
+          <li><a href="#idee">L'idée</a></li>
+          <li><a href="#fonctionnement">Comment ça marche</a></li>
+          <li><a href="#capacites">Ce qu'il sait faire</a></li>
+          <li><a href="#lumieres">Le code des lumières</a></li>
+          <li><a href="#materiel">Le matériel</a></li>
+          <li><a href="#pannes">Ce qui a coincé</a></li>
+          <li><a href="#resultats">Les résultats</a></li>
+          <li><a href="#equipe">L'équipe</a></li>
+          <li><a href="#suite">Et après</a></li>
+        </ul>
       </div>
 
-      <figure class="video-projet">
-        <video
-          src="/assets/images/projets/karaok-danse.mp4"
-          poster="/assets/images/projets/karaok-robot.webp"
-          controls
-          muted
-          playsinline
-          preload="none"
-        ></video>
-        <figcaption>Karaok en train de danser (sans le son)</figcaption>
-      </figure>
+      <section class="chapitre" id="idee">
+        <h2>L'idée</h2>
+        <div class="chapitre-corps">
+          <p>On voulait un robot qui serve à quelque chose et qui mette de bonne humeur. D'où le karaoké : on choisit une chanson sur un site, elle passe sur une enceinte, et le robot danse dans le bon style.</p>
+          <p>La forme d'araignée n'est pas un hasard. Un robot qui marche, se cabre et se dandine attire le regard bien plus qu'une boîte posée sur une table.</p>
+          <p>Il devait aussi rester simple. Un soignant ou un animateur doit pouvoir le lancer, et surtout l'arrêter, sans rien connaître à l'informatique.</p>
+          <figure class="video-projet ">
+            <video
+              src="/assets/images/projets/karaok-danse.mp4"
+              poster="/assets/images/projets/karaok-danse.webp"
+              width="848"
+              height="478"
+              controls
+              muted
+              playsinline
+              preload="none"
+            ></video>
+            <figcaption>Karaok en train de danser (sans le son)</figcaption>
+          </figure>
+        </div>
+      </section>
 
-      <div class="galerie">
-        <figure>
-          <img src="/assets/images/projets/karaok-telecommande.webp" alt="Une main tient la télécommande devant le robot éclairé en violet" loading="lazy" />
-          <figcaption>Lumière violette : la télécommande a la main</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/images/projets/karaok-site.webp" alt="Un ordinateur affiche le site de karaoké à côté du robot" loading="lazy" />
-          <figcaption>Le site de karaoké et le robot</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/images/projets/karaok-pilotage.webp" alt="Page de pilotage avec boutons de déplacement et radar" loading="lazy" />
-          <figcaption>La page de pilotage et son radar, ici avec le robot simulé</figcaption>
-        </figure>
-      </div>
+      <section class="chapitre" id="fonctionnement">
+        <h2>Comment ça marche</h2>
+        <div class="chapitre-corps">
+          <p>Quand une chanson démarre, son genre part vers le robot, qui lance la danse correspondante. À la pause, il s'arrête.</p>
+          <ol class="flux">
+            <li><strong>Site de karaoké</strong><span>PHP et base de données</span></li>
+            <li><strong>Passerelle</strong><span>Python, sur le PC</span></li>
+            <li><strong>Module Wi-Fi</strong><span>réseau créé par le robot</span></li>
+            <li><strong>Arduino Mega</strong><span>décide et calcule</span></li>
+            <li><strong>13 servomoteurs</strong><span>2 par patte, 1 pour la tête</span></li>
+          </ol>
+          <p>La télécommande infrarouge parle directement à l'Arduino, sans passer par ce chemin. Quand on appuie sur POWER, elle prend la main et le robot ignore le site. La personne à côté du robot peut donc toujours l'arrêter.</p>
+          <p>La danse avance par petites étapes de 15 millièmes de seconde. Entre deux étapes, le robot écoute : un « Stop » est pris en compte tout de suite, même en plein mouvement.</p>
+          <div class="galerie"><figure>
+            <img src="/assets/images/projets/karaok-telecommande.webp" alt="Une main tient la télécommande devant le robot éclairé en violet" width="1000" height="1333" loading="lazy" />
+            <figcaption>Lumière violette : la télécommande a la main</figcaption>
+          </figure><figure>
+            <img src="/assets/images/projets/karaok-site.webp" alt="Un ordinateur affiche le site de karaoké à côté du robot" width="1600" height="831" loading="lazy" />
+            <figcaption>Le site de karaoké et le robot</figcaption>
+          </figure></div>
+        </div>
+      </section>
+
+      <section class="chapitre" id="capacites">
+        <h2>Ce qu'il sait faire</h2>
+        <div class="chapitre-corps">
+          <dl class="liste-def">
+            <div>
+              <dt>Marcher</dt>
+              <dd>Trois pattes portent le robot pendant que les trois autres avancent. Il reste ainsi toujours en appui sur un trépied.</dd>
+            </div>
+            <div>
+              <dt>Danser</dt>
+              <dd>Six danses : pop, rock, rap, électro, classique et « autre ». Chaque déplacement est suivi de son inverse, donc le robot revient à sa place à chaque tour.</dd>
+            </div>
+            <div>
+              <dt>Garder l'équilibre</dt>
+              <dd>Un gyroscope mesure l'inclinaison et les pattes compensent quand le sol penche.</dd>
+            </div>
+            <div>
+              <dt>Voir</dt>
+              <dd>Sa tête balaie 138° et prend 47 mesures de distance. La carte des obstacles s'affiche sur la page de pilotage.</dd>
+            </div>
+            <div>
+              <dt>Se cabrer</dt>
+              <dd>En mode attaque, si quelque chose s'approche trop, il lève les deux pattes avant, puis redescend en douceur.</dd>
+            </div>
+            <div>
+              <dt>Se débrouiller</dt>
+              <dd>En mode autonome, il avance seul et évite les obstacles.</dd>
+            </div>
+          </dl>
+          <div class="galerie galerie-mixte"><figure class="video-projet video-debout">
+            <video
+              src="/assets/images/projets/karaok-stabilisation.mp4"
+              poster="/assets/images/projets/karaok-stabilisation.webp"
+              width="478"
+              height="850"
+              controls
+              muted
+              playsinline
+              preload="none"
+            ></video>
+            <figcaption>On penche la planche, les pattes compensent (sans le son)</figcaption>
+          </figure><figure>
+            <img src="/assets/images/projets/karaok-radar.webp" alt="Un ordinateur affiche la carte du radar, le robot est posé à côté" width="848" height="478" loading="lazy" />
+            <figcaption>Le radar en vrai : les obstacles apparaissent sur la page de pilotage</figcaption>
+          </figure></div>
+        </div>
+      </section>
+
+      <section class="chapitre" id="lumieres">
+        <h2>Le code des lumières</h2>
+        <div class="chapitre-corps">
+          <p>Le robot n'a pas d'écran. Six LEDs sous son ventre disent donc où il en est.</p>
+          <ul class="lumieres">
+            <li><span class="pastille" style="--couleur: #ffffff"></span><strong>Blanc</strong> il démarre</li>
+            <li><span class="pastille" style="--couleur: #ff8a1f"></span><strong>Orange</strong> il est prêt</li>
+            <li><span class="pastille" style="--couleur: #3f8cff"></span><strong>Bleu</strong> le site est connecté</li>
+            <li><span class="pastille" style="--couleur: #b04dff"></span><strong>Violet</strong> la télécommande a la main</li>
+          </ul>
+          <p>Dans la première version, le bleu voulait seulement dire « démarrage terminé ». On croyait le site connecté alors qu'il ne l'était pas.</p>
+        </div>
+      </section>
+
+      <section class="chapitre" id="materiel">
+        <h2>Le matériel</h2>
+        <div class="chapitre-corps">
+          <p>La structure et un premier programme de démonstration viennent d'un robot du commerce. J'ai changé la carte, repris le programme, refait l'alimentation et ajouté des pièces imprimées en 3D.</p>
+          <table class="tableau">
+            <caption>Les composants et leur rôle</caption>
+            <thead>
+              <tr>
+                <th scope="col">Composant</th>
+                <th scope="col">À quoi il sert</th>
+                <th scope="col">Le piège</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Arduino Mega 2560</th>
+                <td data-titre="À quoi il sert">Le cerveau : 8 Ko de mémoire, 54 broches</td>
+                <td data-titre="Le piège">Ne jamais alimenter les moteurs par la carte</td>
+              </tr>
+              <tr>
+                <th scope="row">13 servomoteurs</th>
+                <td data-titre="À quoi il sert">Bouger les pattes et la tête</td>
+                <td data-titre="Le piège">De gros appels de courant</td>
+              </tr>
+              <tr>
+                <th scope="row">Module Wi-Fi ESP-01</th>
+                <td data-titre="À quoi il sert">Recevoir les ordres du site</td>
+                <td data-titre="Le piège">Demande un 3,3 V très stable</td>
+              </tr>
+              <tr>
+                <th scope="row">Gyroscope MPU6050</th>
+                <td data-titre="À quoi il sert">Mesurer l'inclinaison</td>
+                <td data-titre="Le piège">À étalonner robot immobile</td>
+              </tr>
+              <tr>
+                <th scope="row">Capteur à ultrasons</th>
+                <td data-titre="À quoi il sert">Mesurer les distances</td>
+                <td data-titre="Le piège">Au-delà d'un mètre, la mesure est ignorée</td>
+              </tr>
+              <tr>
+                <th scope="row">Récepteur infrarouge</th>
+                <td data-titre="À quoi il sert">Entendre la télécommande</td>
+                <td data-titre="Le piège">Il faut le viser</td>
+              </tr>
+              <tr>
+                <th scope="row">Alimentation 5 V / 5 A</th>
+                <td data-titre="À quoi il sert">Nourrir les moteurs</td>
+                <td data-titre="Le piège">Masse commune avec la carte</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Les pièces sont en PLA, remplies à 15 % pour rester légères. Les pattes sont finies, les proportions du corps restent à revoir.</p>
+          <div class="galerie"><figure>
+            <img src="/assets/images/projets/karaok-patte.webp" alt="Modèle 3D d'une pièce de patte" width="342" height="272" loading="lazy" />
+            <figcaption>Une pièce de patte en 3D</figcaption>
+          </figure><figure>
+            <img src="/assets/images/projets/karaok-chassis.webp" alt="Modèle 3D du châssis ajouré" width="777" height="565" loading="lazy" />
+            <figcaption>Le châssis</figcaption>
+          </figure></div>
+        </div>
+      </section>
+
+      <section class="chapitre" id="pannes">
+        <h2>Ce qui a coincé</h2>
+        <div class="chapitre-corps">
+          <p>La plupart des pannes étaient électriques, pas logicielles. J'ai écrit un petit programme de test par module, sept en tout, pour savoir à chaque fois quelle pièce était en cause.</p>
+          <article class="panne">
+            <h3>Le Wi-Fi visible, mais le robot injoignable</h3>
+            <p><strong>Cause.</strong> Les 13 moteurs prenaient leur position en même temps au démarrage. La chute de tension éteignait le module Wi-Fi.</p>
+            <p><strong>Solution.</strong> Les moteurs s'activent un par un, toutes les 150 millièmes de seconde, une fois le Wi-Fi prêt.</p>
+          </article>
+          <article class="panne">
+            <h3>Le robot plante en pleine danse électro</h3>
+            <p><strong>Cause.</strong> Le module d'alimentation donnait environ 0,8 A. Assez pour commencer une danse, pas pour la finir.</p>
+            <p><strong>Solution.</strong> Une alimentation de 5 A réservée aux moteurs.</p>
+          </article>
+          <article class="panne">
+            <h3>Le gyroscope muet</h3>
+            <p><strong>Cause.</strong> Après les tensions, les câbles et une deuxième carte, il a fallu l'admettre : le module était défectueux.</p>
+            <p><strong>Solution.</strong> Un module neuf.</p>
+          </article>
+          <article class="panne">
+            <h3>« Avancer » le faisait tourner</h3>
+            <p><strong>Cause.</strong> Un défaut propre à notre robot, dont je n'ai pas trouvé la cause mécanique.</p>
+            <p><strong>Solution.</strong> Le sens est corrigé dans la passerelle et dans la télécommande.</p>
+          </article>
+          <article class="panne">
+            <h3>Pas de broche libre pour la télécommande</h3>
+            <p><strong>Cause.</strong> La broche prévue servait déjà à un moteur, et les bibliothèques infrarouges monopolisent un minuteur de la carte.</p>
+            <p><strong>Solution.</strong> J'ai écrit mon propre décodage du signal, sur une autre broche.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapitre" id="resultats">
+        <h2>Les résultats</h2>
+        <div class="chapitre-corps">
+          <table class="tableau">
+            <caption>Avant et après</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mesure</th>
+                <th scope="col">Au départ</th>
+                <th scope="col">À la fin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Démarrage</th>
+                <td data-titre="Au départ">22 s</td>
+                <td data-titre="À la fin">5 à 10 s</td>
+              </tr>
+              <tr>
+                <th scope="row">Angle vu par le radar</th>
+                <td data-titre="Au départ">70° d'un côté, 33° de l'autre</td>
+                <td data-titre="À la fin">69° de chaque côté</td>
+              </tr>
+              <tr>
+                <th scope="row">Mémoire disponible</th>
+                <td data-titre="Au départ">2 Ko</td>
+                <td data-titre="À la fin">8 Ko, dont 23 % utilisés</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Marche, danses, radar, équilibre, télécommande et pilotage depuis le site : tous les essais prévus sur le robot sont réussis. Les 38 chansons du catalogue sont réparties entre les six danses. À la livraison, il restait une pièce à poser : le régulateur 3,3 V réservé au Wi-Fi.</p>
+          <figure>
+            <img src="/assets/images/projets/karaok-pilotage.webp" alt="Page de pilotage avec boutons de déplacement et radar" width="1600" height="743" loading="lazy" />
+            <figcaption>La page de pilotage, ici reliée à un robot simulé. Il permettait à l'équipe de tester le site sans attendre le vrai.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapitre" id="equipe">
+        <h2>L'équipe</h2>
+        <div class="chapitre-corps">
+          <p>Nous étions quatre, avec une partie chacune : le robot pour moi, puis le site de karaoké, la base de données et la sécurité. Nous avons fixé ensemble ce qui reliait nos parties, à commencer par les six styles de musique, qui sont aussi les six danses.</p>
+          <p>La dernière semaine de novembre a servi à tout réunir. C'est là qu'on découvre si quatre morceaux qui marchent séparément marchent ensemble.</p>
+        </div>
+      </section>
+
+      <section class="chapitre" id="suite">
+        <h2>Et après</h2>
+        <div class="chapitre-corps">
+          <ul class="liste-simple">
+            <li>Une coque imprimée en 3D, avec un haut-parleur à l'intérieur</li>
+            <li>Des danses calées sur le tempo, et plus seulement sur le genre</li>
+            <li>Un arrêt automatique si le Wi-Fi se coupe</li>
+            <li>Une batterie embarquée qui mesure sa charge</li>
+            <li>Et surtout un essai dans un vrai EHPAD, avec les résidents et les soignants</li>
+          </ul>
+        </div>
+      </section>
 
       <a class="projet-suivant" href="./gamelle.html">Projet suivant : Gamelle automatique →</a>
     </section>

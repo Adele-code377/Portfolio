@@ -220,3 +220,458 @@ figcaption {
     padding: 24px;
   }
 }
+
+/* Fiche détaillée : sommaire et chapitres */
+.sommaire {
+  margin-bottom: 40px;
+}
+
+.sommaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sommaire a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--beige);
+  text-underline-offset: 5px;
+  text-decoration-color: var(--accent-green);
+}
+
+.sommaire a:hover,
+.sommaire a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.chapitre {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px 60px;
+  padding: 64px 0;
+  border-top: 1px solid rgba(217, 208, 193, 0.16);
+  scroll-margin-top: 80px;
+}
+
+.chapitre > h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.chapitre-corps > * {
+  margin: 0 0 32px;
+}
+
+.chapitre-corps > :last-child {
+  margin-bottom: 0;
+}
+
+.chapitre-corps > p {
+  max-width: 66ch;
+  margin-bottom: 18px;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.chapitre-corps > p + :not(p) {
+  margin-top: 32px;
+}
+
+.chapitre figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.chapitre figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.chapitre .galerie {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.chapitre .galerie figure {
+  margin: 0;
+}
+
+.fond-image img {
+  background-color: #ffffff;
+}
+
+.video-debout video {
+  max-width: 300px;
+}
+
+.figure-etroite {
+  max-width: 340px;
+}
+
+figcaption a {
+  color: inherit;
+}
+
+/* Chemin suivi, étape par étape */
+.flux {
+  display: flex;
+  gap: 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.flux li {
+  position: relative;
+  flex: 1;
+  padding-top: 14px;
+  border-top: 3px solid var(--accent-green);
+}
+
+.flux li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: -15px;
+  right: -27px;
+  color: #8fae7f;
+}
+
+.flux strong,
+.flux span {
+  display: block;
+  line-height: 1.35;
+}
+
+.flux span {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--beige);
+}
+
+.etapes {
+  max-width: 66ch;
+  padding-left: 1.4em;
+}
+
+.etapes li {
+  margin-bottom: 14px;
+  padding-left: 8px;
+}
+
+.etapes li::marker {
+  color: #8fae7f;
+  font-weight: 700;
+}
+
+/* Listes de termes expliqués */
+.liste-def > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 6px 30px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(217, 208, 193, 0.12);
+}
+
+.liste-def > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.liste-def dt {
+  font-weight: 700;
+}
+
+.liste-def dd {
+  margin: 0;
+  color: var(--beige);
+}
+
+.liste-simple {
+  max-width: 66ch;
+  padding-left: 1.2em;
+}
+
+.liste-simple li {
+  margin-bottom: 10px;
+}
+
+.liste-simple li::marker {
+  color: #8fae7f;
+}
+
+/* Pannes */
+.chapitre-corps > .panne {
+  margin-bottom: 28px;
+}
+
+.panne h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+}
+
+.panne p {
+  max-width: 66ch;
+  margin: 0 0 4px;
+  color: var(--beige);
+}
+
+.panne strong {
+  color: #8fae7f;
+}
+
+/* Tableaux */
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tableau caption {
+  padding-bottom: 12px;
+  text-align: left;
+  color: #8fae7f;
+  font-weight: 700;
+}
+
+.tableau th,
+.tableau td {
+  padding: 12px 20px 12px 0;
+  border-top: 1px solid rgba(217, 208, 193, 0.16);
+  vertical-align: top;
+}
+
+.tableau thead th {
+  border-top: 0;
+  font-size: 0.9rem;
+  color: var(--beige);
+}
+
+.tableau td {
+  color: var(--beige);
+}
+
+/* Lumières de Karaok */
+.lumieres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.pastille {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 12px;
+  border-radius: 50%;
+  vertical-align: -3px;
+  background-color: var(--couleur);
+  box-shadow: 0 0 16px var(--couleur);
+}
+
+/* Rythmes de la LED de la gamelle */
+.motifs {
+  --allume: #7ddc6f;
+  --eteint: #232a21;
+  padding: 0;
+  list-style: none;
+}
+
+.motifs li {
+  display: grid;
+  grid-template-columns: 200px 240px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 26px;
+  padding: 10px 0;
+}
+
+.motifs li > span:last-child {
+  color: var(--beige);
+}
+
+.bande {
+  display: block;
+  height: 16px;
+  border-radius: 3px;
+}
+
+/* Chiffres et résultats du drone */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.chiffres > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.chiffres dt {
+  color: var(--beige);
+}
+
+.chiffres dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.barres {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barres li {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.barre {
+  height: 18px;
+  background: linear-gradient(#8fae7f, #8fae7f) left / var(--part) 100%
+    no-repeat;
+  border-left: 2px solid #8fae7f;
+}
+
+.barres strong {
+  text-align: right;
+}
+
+.plan {
+  columns: 2;
+  column-gap: 50px;
+  padding-left: 1.6em;
+}
+
+.plan li {
+  margin-bottom: 10px;
+  padding-left: 6px;
+  break-inside: avoid;
+  color: var(--beige);
+}
+
+.plan .en-cours {
+  color: var(--text-white);
+  font-weight: 700;
+}
+
+.plan em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 400;
+  color: #8fae7f;
+}
+
+@media (max-width: 900px) {
+  .chapitre {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 48px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .flux {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flux li {
+    padding: 0 0 22px 22px;
+    border-top: 0;
+    border-left: 3px solid var(--accent-green);
+  }
+
+  .flux li:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: -9px;
+    background-color: var(--bg-black);
+    line-height: 1;
+  }
+
+  .liste-def > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .motifs li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 0;
+  }
+
+  .chiffres {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chiffres dd {
+    font-size: 1.6rem;
+  }
+
+  .barres li {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    gap: 4px 16px;
+  }
+
+  .barres li > span:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .plan {
+    columns: 1;
+  }
+
+  .lumieres {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Chaque ligne du tableau devient un petit bloc */
+  .tableau thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tableau tr,
+  .tableau th[scope="row"],
+  .tableau td {
+    display: block;
+  }
+
+  .tableau tr {
+    padding: 14px 0;
+    border-top: 1px solid rgba(217, 208, 193, 0.16);
+  }
+
+  .tableau th[scope="row"],
+  .tableau td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  /* Le titre de colonne n'est utile que s'il y en a plusieurs */
+  .tableau td:not(:only-of-type)::before {
+    content: attr(data-titre) " : ";
+    color: #8fae7f;
+  }
+}
+
+/* Les photos claires passent sous le menu : il lui faut un fond */
+header {
+  background-color: rgba(10, 10, 10, 0.88);
+}
