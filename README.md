@@ -32,10 +32,11 @@ pages/                     Un dossier par page, avec son HTML et son CSS
   competences/
   interets/
   contact/
+  cv/                      Page d'attente, le temps de mettre le CV à jour
 js/
   main.js                  Point d'entrée : lance tous les modules
   modules/                 Un fichier par fonctionnalité
-assets/                    Images, vidéos et CV
+assets/                    Images et vidéos
 ```
 
 ## Où modifier quoi
@@ -54,6 +55,12 @@ assets/                    Images, vidéos et CV
 1. Copier une fiche de `pages/projets/`, par exemple `drone.html`, et remplacer son contenu.
 2. Ajouter sa carte dans `pages/projets/projets.html`.
 3. L'ajouter au carrousel dans `index.html`, si besoin.
+
+## Remettre le CV en ligne
+
+1. Déposer le fichier dans `assets/documents/CV.pdf`, sans téléphone, adresse ni date de naissance : le dépôt est public.
+2. Dans `entete.html` et `pied-de-page.html`, remplacer `/pages/cv/cv.html` par `/assets/documents/CV.pdf`.
+3. Supprimer le dossier `pages/cv/`.
 
 ## Règles suivies
 

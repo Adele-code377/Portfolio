@@ -1,0 +1,40 @@
+/* Page d'attente du CV */
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--beige);
+}
+
+.cv-attente {
+  max-width: 720px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 180px 20px 60px;
+}
+
+.cv-attente h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.cv-attente p {
+  max-width: 56ch;
+  margin-bottom: 28px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.cv-attente ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  list-style: none;
+}
+
+.cv-attente li a {
+  display: inline-block;
+  padding: 8px 0;
+  color: inherit;
+  text-underline-offset: 5px;
+}
