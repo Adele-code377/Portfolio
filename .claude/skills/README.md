@@ -1,6 +1,8 @@
-# Skills de design
+# Skills du projet
 
-Copies figées, relues avant ajout. Aucune n'exécute de script.
+Copies figées, relues avant ajout. Aucune ne contient de script ni ne s'exécute toute seule.
+
+## Design
 
 | Skill | Source | Commit | Licence | Modifié |
 | --- | --- | --- | --- | --- |
@@ -9,4 +11,17 @@ Copies figées, relues avant ajout. Aucune n'exécute de script.
 | `improve-animations` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `3ee2f065` | MIT | Non |
 | `revue-design` | Écrit pour ce portfolio, références adaptées de [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `4216d6b1` | Apache 2.0 | Oui |
 
-Les skills d'Emil Kowalski citent parfois d'autres skills de sa collection (`choreograph`, `gestures`, `pick-ui-library`) qui ne sont pas installés ici : ignorer ces renvois.
+## Code
+
+| Skill | Source | Commit | Licence | Modifié |
+| --- | --- | --- | --- | --- |
+| `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `c0184881` | MIT | Non |
+| `ponytail-review` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `c0184881` | MIT | Non |
+| `ponytail-audit` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `c0184881` | MIT | Non |
+| `accessibility` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | `afa8da94` | MIT | Non |
+| `performance` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | `afa8da94` | MIT | Non |
+| `seo` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | `afa8da94` | MIT | Non |
+
+## Renvois à ignorer
+
+Certains skills citent des skills de leur collection d'origine qui ne sont pas installés ici : `choreograph`, `gestures`, `pick-ui-library`, `core-web-vitals`, `web-quality-audit`.
